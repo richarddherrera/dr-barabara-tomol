@@ -1,0 +1,10 @@
+#!/bin/sh
+# Trava: neste projeto só se commita como a conta pessoal (veja .githooks/conta.sh).
+. "$(git rev-parse --show-toplevel)/.githooks/conta.sh"
+autor=$(git var GIT_AUTHOR_IDENT | sed 's/.*<\(.*\)>.*/\1/')
+quem=$(git var GIT_COMMITTER_IDENT | sed 's/.*<\(.*\)>.*/\1/')
+if [ "$autor" != "$EMAIL" ] || [ "$quem" != "$EMAIL" ]; then
+  echo "Bloqueado: este projeto só aceita commits da conta $CONTA ($EMAIL)." >&2
+  echo "Autor: $autor · quem commita: $quem. Rode: git config --local user.email $EMAIL" >&2
+  exit 1
+fi

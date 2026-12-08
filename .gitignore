@@ -1,0 +1,13 @@
+node_modules
+dist
+.DS_Store
+*.tsbuildinfo
+
+# só teste (capturas e registros do navegador), não sobem
+dogfood-output/
+.playwright-mcp/
+.vercel
+
+# originais do Instagram (inclui fotos pessoais de pacientes que o site não usa): ficam só na máquina, o repositório é público.
+# O site usa as versões geradas em public/barbara (zsh scripts/fotos.sh).
+cliente/fotos/

@@ -1,0 +1,9 @@
+#!/bin/sh
+# Confirmação depois de cada commit: mostra de qual conta ele saiu (a trava em si é o pre-commit).
+. "$(git rev-parse --show-toplevel)/.githooks/conta.sh"
+set -- $(git log -1 --format='%h %ae %ce')
+if [ "$2" = "$EMAIL" ] && [ "$3" = "$EMAIL" ]; then
+  echo "Commit $1 confirmado: saiu da conta $CONTA ($EMAIL)."
+else
+  echo "ATENÇÃO: o commit $1 saiu de $2 / $3, não da conta $CONTA. Desfaça com: git reset --soft HEAD~1" >&2
+fi

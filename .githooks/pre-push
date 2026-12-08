@@ -1,0 +1,24 @@
+#!/bin/sh
+# Trava: só envia para o repositório da conta pessoal, e só commits dela (veja .githooks/conta.sh).
+. "$(git rev-parse --show-toplevel)/.githooks/conta.sh"
+url="$2"
+if ! printf '%s' "$url" | grep -Eq "$REPO_URL_RE"; then
+  echo "Bloqueado: este projeto só envia para github.com/$REPO (destino: $url)." >&2
+  exit 1
+fi
+# a credencial que o git vai usar precisa ser da conta pessoal
+if ! gh auth token --user "$CONTA" >/dev/null 2>&1; then
+  echo "Bloqueado: a conta $CONTA não está logada no gh. Rode: gh auth login (e entre como $CONTA)." >&2
+  exit 1
+fi
+zero=0000000000000000000000000000000000000000
+while read -r _local sha _remoto base; do
+  [ "$sha" = "$zero" ] && continue
+  if [ "$base" = "$zero" ]; then faixa="$sha"; else faixa="$base..$sha"; fi
+  ruins=$(git log --format='%h %ae %ce' "$faixa" | awk -v e="$EMAIL" '$2 != e || $3 != e')
+  if [ -n "$ruins" ]; then
+    echo "Bloqueado: há commits que não são da conta $CONTA ($EMAIL):" >&2
+    echo "$ruins" >&2
+    exit 1
+  fi
+done

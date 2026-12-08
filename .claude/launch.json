@@ -1,0 +1,7 @@
+{
+  "version": "0.0.1",
+  "configurations": [
+    { "name": "dr-barbara-tombol", "runtimeExecutable": "npm", "runtimeArgs": ["run", "dev"], "port": 5193 },
+    { "name": "dr-barbara-tombol-producao", "runtimeExecutable": "npm", "runtimeArgs": ["run", "preview", "--", "--port", "4193", "--strictPort"], "port": 4193 }
+  ]
+}

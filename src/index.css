@@ -1,0 +1,415 @@
+@import "tailwindcss";
+@import "shadcn/tailwind.css";
+@import "@fontsource-variable/jost";
+@import "@fontsource/marcellus/latin-400.css";
+
+/* Design system da Dra. Bárbara Tombol: branco e dourado, a partir do logotipo dela. A explicação está em DESIGN.md. */
+
+@theme inline {
+  --font-sans: 'Jost Variable', 'Century Gothic', 'Futura', system-ui, sans-serif;
+  --font-heading: 'Marcellus', 'Cormorant Garamond', Georgia, serif;
+
+  /* papéis de cor do shadcn, apontando para a paleta abaixo */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* paleta com nome próprio */
+  --color-branco: var(--branco);
+  --color-creme: var(--creme);
+  --color-ouro: var(--ouro);
+  --color-ouro-claro: var(--ouro-claro);
+  --color-ouro-escuro: var(--ouro-escuro);
+  --color-tinta: var(--tinta);
+  --color-noite: var(--noite);
+
+  /* escala de texto fluida, razão ≥ 1,25 entre degraus */
+  --text-corpo: 1.125rem;
+  --text-apoio: 0.9375rem;
+  --text-topico: clamp(1.25rem, 1.15rem + 0.5vw, 1.4375rem);
+  --text-h3: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+  --text-h2: clamp(2rem, 1.35rem + 2.8vw, 3.5rem);
+  --text-h1: clamp(2.5rem, 1.3rem + 4.8vw, 5rem);
+
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.625rem;
+
+  --ease-saida: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-entrada: cubic-bezier(0.3, 0, 1, 1);
+
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(calc(-100% - var(--gap))); }
+  }
+  @keyframes marquee-vertical {
+    from { transform: translateY(0); }
+    to { transform: translateY(calc(-100% - var(--gap))); }
+  }
+}
+
+:root {
+  /* branco da página, creme do fundo da logo, três tons do dourado do monograma, tinta para o texto e noite para o Círculo e o rodapé */
+  --branco: oklch(0.99 0.004 85);
+  --creme: oklch(0.955 0.014 85);
+  --ouro-claro: oklch(0.87 0.055 86);
+  --ouro: oklch(0.74 0.09 82);
+  --ouro-escuro: oklch(0.5 0.075 75);
+  --tinta: oklch(0.25 0.02 65);
+  --noite: oklch(0.17 0.008 65);
+  /* o degradê do monograma: claro em cima, escuro embaixo */
+  --metal: linear-gradient(to bottom, oklch(0.86 0.055 88), oklch(0.6 0.09 75));
+
+  --background: var(--branco);
+  --foreground: var(--tinta);
+  --primary: var(--ouro);
+  --primary-foreground: var(--noite);
+  --secondary: var(--creme);
+  --secondary-foreground: var(--tinta);
+  --muted: var(--creme);
+  --muted-foreground: oklch(0.43 0.02 65);
+  --accent: var(--ouro);
+  --accent-foreground: var(--noite);
+  --destructive: oklch(0.5 0.17 25);
+  --border: oklch(0.25 0.02 65 / 16%);
+  --input: oklch(0.25 0.02 65 / 16%);
+  --ring: var(--ouro-escuro);
+  --radius: 0.25rem;
+  --foco: var(--ouro-escuro);
+  --destaque: var(--ouro-escuro);
+
+  /* tempos: toque, hover, entrada de elemento, cena */
+  --dur-toque: 100ms;
+  --dur-hover: 180ms;
+  --dur-entrada: 450ms;
+  --dur-cena: 800ms;
+
+  --z-cabecalho: 30;
+  --z-chamada: 40;
+
+  --margem: clamp(1.25rem, 4vw, 3rem);
+  --respiro: clamp(4rem, 8vw, 7.5rem);
+}
+
+@layer base {
+  * { @apply border-border; }
+  html {
+    @apply font-sans;
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-size: var(--text-corpo);
+    line-height: 1.55;
+    font-weight: 400;
+    -webkit-font-smoothing: antialiased;
+  }
+  /* título de página e de seção na serifada, que só tem um peso; tópico na Jost 500 */
+  h1, h2 { font-family: var(--font-heading); font-weight: 400; line-height: 1.06; letter-spacing: -0.01em; text-wrap: balance; }
+  h3 { font-size: var(--text-topico); font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; text-wrap: balance; }
+  p { text-wrap: pretty; }
+  :focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 2px; }
+  ::selection { background: var(--ouro-claro); color: var(--noite); }
+}
+
+@layer components {
+  .caixa { width: min(100% - 2 * var(--margem), 78rem); margin-inline: auto; }
+  .secao { padding-block: var(--respiro); }
+  .creme { background: var(--creme); }
+  /* seções escuras (Círculo da Ascensão e rodapé): os mesmos papéis, invertidos */
+  .escura { background: var(--noite); color: var(--branco); --muted-foreground: oklch(0.99 0.004 85 / 80%); --border: oklch(1 0 0 / 20%);
+    --foco: var(--ouro-claro); --destaque: var(--ouro-claro); }
+  /* o botão de agendar, na estrutura do Shimmer Button (21st.dev, @Shatlyk1011): champanhe com um reflexo que passa devagar */
+  .brilho {
+    position: relative; overflow: hidden; isolation: isolate;
+    background: oklch(0.9 0.042 86);
+    color: var(--tinta);
+    box-shadow: inset 0 1px 0 oklch(1 0 0 / 55%), 0 1px 2px oklch(0.25 0.02 65 / 10%);
+    transition: border-color 180ms, box-shadow 180ms, scale 100ms;
+  }
+  /* o reflexo é uma faixa que anda por transform: não repinta o botão a cada quadro */
+  .brilho::after {
+    content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: linear-gradient(110deg, transparent 35%, oklch(0.985 0.015 88 / 85%) 50%, transparent 65%);
+    translate: -100% 0;
+  }
+  .brilho:hover { box-shadow: inset 0 1px 0 oklch(1 0 0 / 55%), 0 6px 18px -6px oklch(0.5 0.075 75 / 35%); }
+  @media (prefers-reduced-motion: no-preference) {
+    /* atravessa em 1,7 s e descansa o resto dos 7 s */
+    .brilho::after { animation: reflexo 7s ease-in-out infinite; }
+    @keyframes reflexo { 0% { translate: -100% 0; } 25%, 100% { translate: 100% 0; } }
+  }
+
+  .pular {
+    position: absolute; left: 1rem; top: -4rem; z-index: 50; padding: 0.75rem 1rem;
+    background: var(--tinta); color: var(--branco); border-radius: var(--radius-sm);
+  }
+  .pular:focus { top: 1rem; }
+
+  /* o monograma BT: a forma vem do arquivo, a cor é o degradê dourado */
+  .monograma { display: block; aspect-ratio: 193 / 219; background: var(--metal);
+    mask: url(/barbara/monograma.png) center / contain no-repeat; }
+  .assinatura { font-family: var(--font-heading); text-transform: uppercase; letter-spacing: 0.09em; font-size: 0.9375rem; line-height: 1.2; }
+
+  /* Cabeçalho fixo, branco quase opaco para o texto da página não atravessar */
+  .cabecalho { position: fixed; inset: 0 0 auto 0; z-index: var(--z-cabecalho);
+    background: color-mix(in oklch, var(--branco) 97%, transparent); }
+  /* o desfoque refaz a pintura a cada rolagem: só em computador, onde sobra GPU */
+  @media (hover: hover) and (min-width: 56rem) {
+    .cabecalho { background: color-mix(in oklch, var(--branco) 94%, transparent); backdrop-filter: blur(10px); }
+  }
+
+  /* Abertura: ela dentro de um nicho em arco, como os da clínica. O arco é a moldura: a foto termina na borda dele. */
+  .abertura { position: relative; min-height: 100svh; overflow: clip; isolation: isolate; display: grid; align-content: end; justify-items: center;
+    padding: 5.25rem var(--margem) 0; row-gap: 1.5rem; }
+  .letreiro {
+    position: absolute; inset: 5.25rem 0 auto 0; z-index: -2; text-align: center; white-space: nowrap;
+    font-family: var(--font-heading); text-transform: uppercase; line-height: 1; letter-spacing: 0.01em;
+    font-size: 10.4vw; color: oklch(0.87 0.05 86); user-select: none;
+  }
+  /* o fundo do arco fica atrás do letreiro e ela na frente: os dois filhos ocupam a mesma célula */
+  .arco { order: -1; display: grid; height: clamp(14rem, 100svh - 27.5rem, 30rem); aspect-ratio: 3 / 4; margin-top: 5.6vw; }
+  .arco > * { grid-area: 1 / 1; position: relative; width: 100%; height: 100%; border-radius: 999px 999px 0 0; }
+  .arco-fundo { z-index: -3; background: linear-gradient(to bottom, var(--creme), oklch(0.925 0.03 85)); box-shadow: inset 0 0 0 1px oklch(0.74 0.09 82 / 45%); }
+  .arco-foto { z-index: -1; object-fit: cover; }
+  .abertura-texto { justify-self: stretch; padding-bottom: 2.25rem; }
+
+  @media (min-width: 56rem) {
+    .abertura { grid-template-columns: 1fr auto; align-items: end; justify-items: start; column-gap: 3rem;
+      padding-inline: max(var(--margem), (100% - 78rem) / 2); }
+    .letreiro { inset: 15svh 0 auto 0; font-size: 9.6vw; }
+    .arco { order: 0; height: min(80svh, 48rem); margin-top: 0; }
+    .abertura-texto { padding-bottom: 5rem; }
+  }
+
+  /* Antes e depois: o tratamento é o tópico, em cima da foto. No celular, carrossel que passa sozinho e aceita o dedo
+     (sem ímã de rolagem: ele brigaria com o movimento contínuo); no computador, grade alinhada de duas colunas */
+  .casos { display: grid; grid-auto-flow: column; grid-auto-columns: min(82vw, 26rem); gap: 1.25rem; overflow-x: auto;
+    padding-inline: var(--margem); scrollbar-width: none; overscroll-behavior-x: contain; }
+  .caso-topo { margin-bottom: 0.9rem; }
+  .caso-foto { position: relative; overflow: hidden; border-radius: 1rem; background: var(--creme); aspect-ratio: 1; }
+  .etiqueta { position: absolute; top: 0.75rem; padding: 0.15rem 0.6rem; border-radius: var(--radius-sm); pointer-events: none;
+    background: color-mix(in oklch, var(--branco) 88%, transparent); color: var(--tinta); font-size: var(--text-apoio); font-weight: 500; }
+  @media (min-width: 56rem) {
+    .casos { grid-auto-flow: row; grid-template-columns: repeat(2, 1fr); gap: 3.5rem 3rem; overflow: visible;
+      padding-inline: 0; width: min(100% - 2 * var(--margem), 66rem); margin-inline: auto; }
+    .casos > [aria-hidden] { display: none; }
+  }
+
+  /* Foto que amplia: o botão é a moldura; a foto preenche e fica um pouco maior, para a paralaxe ter folga */
+  .ampliar { display: block; width: 100%; height: 100%; overflow: hidden; border-radius: inherit; cursor: zoom-in; }
+  .ampliar:focus-visible { outline-offset: -5px; }
+  .ampliar img { width: 100%; height: 100%; object-fit: cover; }
+  .foto-mentoria, .momento-foto { aspect-ratio: 4 / 5; border-radius: 1rem; background: var(--creme); }
+  .foto-mentoria img { object-position: 62% 50%; }
+  @media (min-width: 56rem) { .foto-mentoria { position: sticky; top: 6rem; } }
+
+  /* Janela da foto ampliada: fundo escuro, foto inteira, botão Fechar sempre visível no canto */
+  .janela { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0;
+    padding: 4.75rem 1rem 1.5rem; background: oklch(0.17 0.008 65 / 95%); color: var(--branco); }
+  .janela[open] { display: grid; place-items: center; }
+  .janela::backdrop { background: transparent; }
+  .janela img { max-width: 100%; max-height: calc(100svh - 6.25rem); width: auto; height: auto; object-fit: contain; border-radius: 0.75rem; }
+  .janela-fechar { position: absolute; top: max(1rem, env(safe-area-inset-top)); right: max(1rem, env(safe-area-inset-right));
+    display: inline-flex; align-items: center; gap: 0.5rem; height: 2.75rem; padding: 0 1.1rem; border-radius: var(--radius-sm);
+    background: var(--branco); color: var(--noite); font-weight: 500; cursor: pointer; --foco: var(--ouro-claro); }
+  .janela-fechar:active { scale: 0.98; }
+  html:has(.janela[open]) { overflow: hidden; }
+
+  /* Tratamentos: lista numerada (acordeão do Base UI) que abre no lugar; as cinco opções ficam sempre à vista
+     (referência: Editorial service list, 21st.dev/@ibrandify/components/editorial-service-list) */
+  .lista-tratamentos { border-top: 1px solid var(--border); }
+  .tratamento { border-bottom: 1px solid var(--border); }
+  .tratamento-linha { display: grid; grid-template-columns: 2.5rem 1fr auto; align-items: baseline; gap: 0.75rem; width: 100%;
+    padding: 1.15rem 0; text-align: left; cursor: pointer; }
+  .tratamento-numero { font-size: var(--text-apoio); font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; color: var(--ouro-escuro); }
+  .tratamento-nome { font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 400; line-height: 1.15;
+    color: var(--muted-foreground); transition: color var(--dur-hover) ease-out, translate var(--dur-hover) var(--ease-saida); }
+  .tratamento-linha:hover .tratamento-nome, .tratamento-linha[data-panel-open] .tratamento-nome { color: var(--foreground); }
+  .tratamento-sinal { align-self: center; width: 1.5rem; height: 1.5rem; color: var(--ouro-escuro);
+    transition: rotate 300ms var(--ease-saida); }
+  .tratamento-linha[data-panel-open] .tratamento-sinal { rotate: 45deg; }
+  .tratamento-linha:active { opacity: 0.7; }
+  .tratamento-linha:focus-visible { outline-offset: 2px; }
+  @media (hover: hover) { .tratamento-linha:hover .tratamento-nome { translate: 0.4rem 0; } }
+  /* o painel abre e fecha pela altura que o Base UI mede */
+  .painel { height: var(--accordion-panel-height); overflow: hidden; transition: height 380ms var(--ease-saida); }
+  .painel[data-starting-style], .painel[data-ending-style] { height: 0; }
+  .painel-dentro { display: grid; gap: 1.25rem; padding: 0.25rem 0 1.75rem; }
+  .painel-texto { display: grid; gap: 1.25rem; justify-items: start; }
+  /* carrossel de exemplos do tratamento: todas as fotos com a mesma altura; o antes e depois é quadrado, o depois sozinho é 4:5 */
+  .giro { display: flex; gap: 0.875rem; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+    margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); }
+  .giro > li { flex: none; }
+  .exemplo { position: relative; height: 100%; overflow: hidden; border-radius: inherit; }
+  .giro .exemplo { height: 16rem; aspect-ratio: 4 / 5; border-radius: 1rem; background: var(--creme); }
+  .giro .exemplo-par { aspect-ratio: 1; }
+  /* no celular a foto aberta é mais baixa, para as outras opções continuarem perto, na mesma tela */
+  .painel-foto { position: relative; overflow: hidden; border-radius: 1rem; background: var(--creme); aspect-ratio: 4 / 3; }
+  .painel blockquote { padding-left: 1.1rem; border-left: 2px solid var(--ouro); font-family: var(--font-heading); font-size: var(--text-topico); line-height: 1.35; }
+  @media (min-width: 56rem) {
+    .tratamento-linha { grid-template-columns: 4rem 1fr auto; padding: 1.5rem 0; }
+    .painel-foto { aspect-ratio: 1; max-width: 24rem; }
+    .painel-dentro { gap: 1.75rem; padding: 0.5rem 0 2.5rem 4.75rem; }
+    .painel-texto { grid-auto-flow: column; justify-content: space-between; align-items: center; gap: 3rem; }
+    .giro { margin-inline: 0; padding-inline: 0; mask-image: linear-gradient(to right, #000 85%, transparent); }
+    .giro .exemplo { height: 21rem; }
+  }
+
+  /* Atendimento: os cinco momentos em zigue-zague, um de cada lado, aparecendo conforme a rolagem desce (sem linha nem bolinhas: cara de molde) */
+  .jornada { position: relative; display: grid; gap: 3rem; counter-reset: passo; }
+  .momento { counter-increment: passo; position: relative; z-index: 1; width: min(76%, 24rem); }
+  .momento:nth-child(odd) { justify-self: start; }
+  .momento:nth-child(even) { justify-self: end; }
+  .momento-foto { display: block; height: auto; }
+  .momento-texto { margin-top: 0.9rem; }
+  .momento h3 { display: flex; align-items: baseline; gap: 0.6rem; }
+  .momento h3::before { content: counter(passo); font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 400; line-height: 1; color: var(--ouro-escuro); }
+  .momento p { margin-top: 0.35rem; color: var(--muted-foreground); font-size: 1.0625rem; line-height: 1.45; }
+  @media (min-width: 56rem) {
+    /* cada momento começa uma fileira abaixo do anterior e ocupa duas: as colunas se encaixam pela metade */
+    .jornada { grid-template-columns: 1fr 1fr; column-gap: 8rem; row-gap: 0; }
+    .momento { grid-row: var(--n) / span 2; width: min(100%, 24rem); padding-bottom: 3rem; }
+    .momento:nth-child(odd) { grid-column: 1; justify-self: end; }
+    .momento:nth-child(even) { grid-column: 2; justify-self: start; }
+  }
+
+  /* Grupo VIP: faixa curta entre as avaliações e a mentoria, para quem ainda não vai agendar */
+  .vip { padding-block: clamp(3.5rem, 7vw, 5.5rem); }
+  .vip-dentro { display: grid; gap: 1.75rem; justify-items: start; }
+  @media (min-width: 56rem) { .vip-dentro { grid-template-columns: 1fr auto; align-items: end; gap: 4rem; } }
+
+  /* Mapa do contato: mesmas bordas das fotos, cores um pouco mais quentes para conversar com o creme */
+  .mapa { overflow: hidden; border-radius: 1rem; background: var(--creme); aspect-ratio: 4 / 3; }
+  .mapa iframe { display: block; width: 100%; height: 100%; border: 0; filter: grayscale(0.35) sepia(0.12); }
+  @media (min-width: 56rem) { .mapa { aspect-ratio: 21 / 8; } }
+
+  /* Avaliações: cards iguais com o texto e a foto de quem avaliou, como estão no Google, em duas faixas que correm em sentidos opostos
+     (estrutura do Testimonials Marquee, 21st.dev/@shadcnspace/components/marquee-01) */
+  .faixas { display: grid; gap: 1rem; mask-image: linear-gradient(to right, transparent, #000 5%, #000 95%, transparent); }
+  .faixa { --gap: 1rem; padding: 0; }
+  .faixas[data-parada] .animate-marquee { animation-play-state: paused; }
+  .avaliacao { display: flex; flex-direction: column; gap: 0.8rem; width: min(82vw, 23rem); height: 17rem; padding: 1.4rem 1.5rem;
+    border-radius: 1rem; background: var(--creme); }
+  .avaliacao blockquote { font-size: 1rem; line-height: 1.5; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 5; line-clamp: 5; overflow: hidden; }
+  .avaliacao figcaption { margin-top: auto; display: flex; align-items: center; gap: 0.7rem; font-weight: 500; }
+  .avaliacao figcaption img { width: 2.5rem; height: 2.5rem; border-radius: 50%; object-fit: cover; }
+  .estrelas { color: oklch(0.72 0.16 75); letter-spacing: 0.12em; }
+
+  /* Mentoria: os três pontos em lista, título dourado e uma linha cada, sem marcador */
+  .trilha { display: grid; gap: 2rem; }
+  .trilha h3 { font-family: var(--font-heading); font-size: var(--text-h3); font-weight: 400; color: var(--ouro-claro); }
+  .trilha p { margin-top: 0.4rem; max-width: 30rem; color: var(--muted-foreground); font-size: 1.0625rem; line-height: 1.5; }
+
+  /* Contato e rodapé */
+  /* lado a lado: duas colunas no tablet, as quatro numa linha no computador */
+  .contatos { display: grid; gap: 1.75rem 2.5rem; }
+  @media (min-width: 40rem) { .contatos { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 64rem) { .contatos { grid-template-columns: repeat(4, auto); justify-content: space-between; } }
+  .contatos dt { font-size: var(--text-apoio); font-weight: 500; color: var(--ouro-escuro); }
+  .contatos dd { margin-top: 0.3rem; font-size: var(--text-topico); line-height: 1.45; }
+  .rodape h2 { font-family: var(--font-sans); font-size: var(--text-apoio); font-weight: 500; letter-spacing: 0.01em; color: var(--ouro-claro); }
+  .rodape { overflow: clip; padding-top: clamp(3.5rem, 7vw, 5.5rem); font-size: var(--text-apoio); }
+  .rodape ul { display: grid; gap: 0.35rem; margin-top: 0.75rem; color: var(--muted-foreground); }
+  /* o nome fecha a página como abriu (referência: Giant Wordmark Footer, 21st.dev/@kedhareswer/components/kiln-wordmark-footer) */
+  .rodape-letreiro { margin: clamp(3rem, 7vw, 5rem) 0 -0.16em; text-align: center; white-space: nowrap; user-select: none;
+    font-family: var(--font-heading); font-size: 9.6vw; text-transform: uppercase; line-height: 0.9; letter-spacing: 0.01em; color: oklch(0.3 0.035 80); }
+
+  .sublinhado { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; text-decoration-color: var(--destaque); }
+  .sublinhado:hover { text-decoration-thickness: 2px; }
+
+  /* Chamada flutuante (celular): aparece quando a abertura sai da tela */
+  .chamada { position: fixed; z-index: var(--z-chamada); inset: auto var(--margem) max(1rem, env(safe-area-inset-bottom)) var(--margem);
+    display: flex; justify-content: center; translate: 0 calc(100% + 2rem); visibility: hidden;
+    transition: translate var(--dur-entrada) var(--ease-saida), visibility 0s var(--dur-entrada); pointer-events: none; }
+  .chamada[data-visivel] { translate: 0 0; visibility: visible; transition-delay: 0s; }
+  .chamada > * { pointer-events: auto; box-shadow: 0 6px 24px oklch(0.25 0.02 65 / 28%); }
+  /* no computador o botão já está no menu fixo: dois iguais na mesma tela não */
+  @media (min-width: 56rem) { .chamada { display: none; } }
+}
+
+/* Movimento. Tudo aqui parte de um conteúdo que já está visível sem animação. */
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes sobe { from { opacity: 0; translate: 0 12px; } }
+  @keyframes letreiro-entra { from { opacity: 0; translate: 0 22%; } }
+  @keyframes foto-entra { from { opacity: 0; scale: 1.04; } }
+
+  /* abertura: texto legível em menos de meio segundo; o letreiro e o retrato, que são imagem, levam mais */
+  .entra { animation: sobe var(--dur-entrada) var(--ease-saida) both; animation-delay: calc(var(--i, 0) * 80ms); }
+  .letreiro span { display: inline-block; animation: letreiro-entra var(--dur-cena) var(--ease-saida) both; }
+  .letreiro span + span { animation-delay: 90ms; }
+  .arco-foto { animation: foto-entra 900ms var(--ease-saida) both; transform-origin: 50% 100%; }
+  .janela[open] img { animation: foto-entra 320ms var(--ease-saida) both; }
+
+  @supports (animation-timeline: view()) {
+    /* profundidade: o letreiro desce mais devagar que o retrato enquanto a abertura sai da tela */
+    @keyframes letreiro-fundo { to { transform: translateY(18svh); } }
+    .letreiro { animation: letreiro-fundo linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+
+    /* antes e depois: primeiro se vê o antes; o depois se descobre conforme a foto entra na tela */
+    @keyframes descobre { from { clip-path: inset(0 50% 0 0); } to { clip-path: inset(0); } }
+    /* o tópico chega antes da foto */
+    @keyframes chega { from { opacity: 0; translate: 0 2rem; } }
+    .caso-topo { animation: chega linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
+
+    /* atendimento: cada momento chega do seu lado conforme entra na tela */
+    @keyframes vem-esquerda { from { opacity: 0; translate: -3rem 0; } }
+    @keyframes vem-direita { from { opacity: 0; translate: 3rem 0; } }
+    .momento { animation: vem-esquerda linear both; animation-timeline: view(); animation-range: entry 0% cover 35%; }
+    .momento:nth-child(even) { animation-name: vem-direita; }
+    @media (min-width: 56rem) {
+      @keyframes vem-esquerda-longe { from { opacity: 0; translate: -8rem 0; } }
+      @keyframes vem-direita-longe { from { opacity: 0; translate: 8rem 0; } }
+      .momento { animation-name: vem-esquerda-longe; }
+      .momento:nth-child(even) { animation-name: vem-direita-longe; }
+    }
+
+    /* paralaxe dentro das fotos: a foto anda mais devagar que a moldura enquanto passa pela tela */
+    @keyframes deriva { from { translate: 0 -6%; } to { translate: 0 6%; } }
+    .ampliar img { scale: 1.14; animation: deriva linear both; animation-timeline: view(); }
+    .caso-foto img { animation: descobre linear both, deriva linear both; animation-timeline: view(inline), view();
+      animation-range: entry 55% cover 42%, normal; }
+    @media (min-width: 56rem) {
+      .caso-foto img { animation-timeline: view(), view(); animation-range: entry 35% cover 42%, normal; }
+    }
+
+    /* camadas que andam em velocidades diferentes: o nicho da abertura sobe mais rápido que o texto, a foto da mentoria
+       e a da recepção sobem devagar, o logotipo do Círculo desce um pouco e o nome do rodapé sobe até assentar */
+    @keyframes sobe-rapido { to { translate: 0 -10svh; } }
+    .arco { animation: sobe-rapido linear both; animation-timeline: scroll(root); animation-range: 0 100svh; }
+    @keyframes flutua { from { translate: 0 3rem; } to { translate: 0 -3rem; } }
+    .circulo-logo { animation: flutua linear both; animation-timeline: view(); }
+    @media (max-width: 55.99rem) { .foto-mentoria { animation: flutua linear both; animation-timeline: view(); } }
+    @keyframes assenta { from { translate: 0 45%; opacity: 0.3; } }
+    .rodape-letreiro { animation: assenta linear both; animation-timeline: view(); animation-range: entry 0% entry 100%; }
+    .contatos > div { animation: chega linear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+
+
+    /* títulos de seção: uma entrada curta, uma vez por bloco */
+    @keyframes titulo-entra { from { opacity: 0; translate: 0 16px; } }
+    .titulo { animation: titulo-entra linear both; animation-timeline: view(); animation-range: entry 0% entry 80%; }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .faixas { mask-image: none; }
+  .faixa { overflow-x: auto; }
+  .faixa .animate-marquee { animation: none; }
+  .chamada, .painel, .tratamento-nome, .tratamento-sinal { transition: none; }
+}
