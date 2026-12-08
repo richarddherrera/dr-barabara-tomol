@@ -21,6 +21,9 @@ gera() {
 # abertura: ensaio de vestido vermelho, só ela (sem o fundo do estúdio; a página dá o nicho creme em arco)
 swift scripts/recorte.swift $src/DgctugFpSzJ-3.jpg "$tmp/recorte.png"
 gera "$tmp/recorte.png" retrato-recorte null 800 1400
+# prévia do link (WhatsApp, redes): 1200×630 em JPEG, ela no centro sobre o creme do site
+ffmpeg -loglevel error -y -f lavfi -i "color=c=0xf4efe5:s=1200x630" -i "$tmp/recorte.png" \
+  -filter_complex "[1]scale=-2:620[r];[0][r]overlay=(W-w)/2:H-h:format=auto,format=yuvj420p" -frames:v 1 -q:v 3 public/previa.jpg
 # ela no Círculo da Ascensão (23/08/2026), a única das três fotos sem terceiros reconhecíveis
 gera $src/DcbnU2bFRUS-2.jpg circulo null 800 1400
 # clínica nova: quadros do vídeo de 11/07/2026 (720 px é o que o vídeo tem)
